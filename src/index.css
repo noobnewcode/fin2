@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-50: 239 246 255;
+  --accent-100: 219 234 254;
+  --accent-500: 59 130 246;
+  --accent-600: 37 99 235;
+  --accent-700: 29 78 216;
+  --app-radius: 14px;
+  --app-radius-sm: 10px;
+  --app-pad: 1.25rem;
+  --app-font: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --app-card-opacity: 1;
+}
+
+body {
+  font-family: var(--app-font);
+}
+
+[data-font="be-vietnam"] {
+  --app-font: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+[data-font="inter"] {
+  --app-font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+[data-font="nunito"] {
+  --app-font: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+[data-font="quicksand"] {
+  --app-font: 'Quicksand', system-ui, -apple-system, sans-serif;
+}
+[data-font="merriweather"] {
+  --app-font: 'Merriweather', Georgia, serif;
+}
+[data-font="mono"] {
+  --app-font: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-font-scale="sm"] {
+  font-size: 14.5px;
+}
+[data-font-scale="md"] {
+  font-size: 16px;
+}
+[data-font-scale="lg"] {
+  font-size: 17.5px;
+}
+
+[data-accent="blue"] {
+  --accent-50: 239 246 255;
+  --accent-100: 219 234 254;
+  --accent-500: 59 130 246;
+  --accent-600: 37 99 235;
+  --accent-700: 29 78 216;
+}
+[data-accent="teal"] {
+  --accent-50: 240 253 250;
+  --accent-100: 204 251 241;
+  --accent-500: 20 184 166;
+  --accent-600: 13 148 136;
+  --accent-700: 15 118 110;
+}
+[data-accent="purple"] {
+  --accent-50: 250 245 255;
+  --accent-100: 243 232 255;
+  --accent-500: 168 85 247;
+  --accent-600: 147 51 234;
+  --accent-700: 126 34 206;
+}
+[data-accent="pink"] {
+  --accent-50: 253 242 248;
+  --accent-100: 252 231 243;
+  --accent-500: 236 72 153;
+  --accent-600: 219 39 119;
+  --accent-700: 190 24 93;
+}
+[data-accent="orange"] {
+  --accent-50: 255 247 237;
+  --accent-100: 255 237 213;
+  --accent-500: 249 115 22;
+  --accent-600: 234 88 12;
+  --accent-700: 194 65 12;
+}
+[data-accent="monochrome"] {
+  --accent-50: 248 250 252;
+  --accent-100: 226 232 240;
+  --accent-500: 71 85 105;
+  --accent-600: 15 23 42;
+  --accent-700: 2 6 23;
+}
+.dark[data-accent="monochrome"] {
+  --accent-50: 30 41 59;
+  --accent-100: 51 65 85;
+  --accent-500: 203 213 225;
+  --accent-600: 241 245 249;
+  --accent-700: 255 255 255;
+}
+
+[data-radius="sharp"] {
+  --app-radius: 5px;
+  --app-radius-sm: 4px;
+}
+[data-radius="medium"] {
+  --app-radius: 12px;
+  --app-radius-sm: 8px;
+}
+[data-radius="rounded"] {
+  --app-radius: 20px;
+  --app-radius-sm: 14px;
+}
+
+[data-density="compact"] {
+  --app-pad: 0.85rem;
+}
+[data-density="comfortable"] {
+  --app-pad: 1.25rem;
+}
+
+.app-card {
+  border-radius: var(--app-radius);
+  padding: var(--app-pad);
+}
+
+/* When a wallpaper is active, apply subtle glassmorphism to white/slate-900 cards */
+[data-has-wallpaper="true"] .app-card.bg-white {
+  background-color: rgb(255 255 255 / var(--app-card-opacity)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark[data-has-wallpaper="true"] .app-card.dark\:bg-slate-900 {
+  background-color: rgb(15 23 42 / var(--app-card-opacity)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.app-btn-primary {
+  background-color: rgb(var(--accent-600));
+  color: #ffffff;
+  border-radius: var(--app-radius-sm);
+}
+.app-btn-primary:hover {
+  background-color: rgb(var(--accent-700));
+}
+.dark[data-accent="monochrome"] .app-btn-primary {
+  color: #0f172a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 999px;
+}
